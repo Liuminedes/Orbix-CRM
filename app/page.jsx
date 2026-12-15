@@ -2,6 +2,8 @@
 import { ArrowRight, CarFront, Check, ShoppingBag, Stethoscope } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { MotionRoot, OrbixNav, WhatsAppFab } from "./client";
+import DemoModal from "./DemoModal";
+import { DEMO_URL } from "./orbix.config";
 import { CHOOSER, ROOT_NAV } from "./content";
 import { BODY, CARD, DemoButton, Eyebrow, Glow, SiteFooter, WRAP } from "./ui";
 
@@ -50,13 +52,14 @@ export default function OrbixHome() {
             </ul>
             <Reveal className="mt-14 text-center">
               <p className={`${BODY} text-muted`}>{CHOOSER.other}</p>
-              <DemoButton className="mt-6">{CHOOSER.otherCta}</DemoButton>
+              <DemoButton href={DEMO_URL} className="mt-6">{CHOOSER.otherCta}</DemoButton>
             </Reveal>
           </div>
         </section>
       </main>
       <SiteFooter />
       <WhatsAppFab />
+      <DemoModal />
     </MotionRoot>
   );
 }

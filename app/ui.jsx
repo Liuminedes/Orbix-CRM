@@ -13,12 +13,12 @@ export function Eyebrow({ children }) {
   return <p className="mb-4 text-[14px] font-medium tracking-[-0.01em] text-accent-text">{children}</p>;
 }
 
-export function DemoButton({ href = DEMO_URL, children, className = "" }) {
+export function DemoButton({ href = "#agendar", children, className = "" }) {
+  const external = href.startsWith("http");
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
       className={`inline-flex h-12 items-center justify-center rounded-full bg-[#5B52F0] px-7 text-[16px] font-medium text-white transition-colors hover:bg-[#4C43E0] ${className}`}
     >
       {children}

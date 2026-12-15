@@ -325,6 +325,21 @@ export const OFFER = {
   cta: "Agenda una demo",
 };
 
+// Popup "Agenda una demo" (estética de vyntraorbit.com).
+export const DEMO_FORM = {
+  title: "Agenda una demo de Orbix",
+  subtitle: "Te mostramos Orbix con un negocio como el tuyo",
+  close: "Cerrar",
+  fields: { firstname: "Nombre", lastname: "Apellido", business: "Negocio o empresa", type: "Tipo de negocio", phone: "WhatsApp", email: "Correo", message: "¿Qué quieres resolver?" },
+  placeholders: { business: "Clínica Dental Aurora", message: "Ej.: recibimos muchos mensajes de noche y no alcanzamos a responder." },
+  types: { clinica: "Clínica o consultorio", concesionario: "Concesionario o compraventa", tienda: "Tienda o marca", otro: "Otro tipo de negocio" },
+  errors: { missing: "Revisa estos campos", server: "No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp." },
+  submit: "Enviar solicitud",
+  sending: "Enviando",
+  footnote: "Respondemos en menos de 24 horas",
+  sent: { title: "Listo, {name}.", body: "Recibimos tu solicitud. Te escribimos en menos de 24 horas para agendar la demo.", whatsapp: "¿Prefieres hablar ya? Escríbenos por WhatsApp" },
+};
+
 export const DEMO = {
   hint: "Pruébalo aquí mismo: recorre cada módulo, abre un chat y responde tú.",
   switchLabel: "Ver como:",

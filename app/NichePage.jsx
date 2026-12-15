@@ -6,6 +6,7 @@ import {
 import Demo from "./Demo";
 import Reveal from "@/components/Reveal";
 import { MotionRoot, OrbixNav, Shot, WhatsAppFab } from "./client";
+import DemoModal from "./DemoModal";
 import { VIDEO, DEMO, SHOTS_HEADING, FEATURES, OFFER, FAQ, NAV } from "./content";
 import { VIDEO_URL, demoUrl } from "./orbix.config";
 import { BODY, CARD, DemoButton, Eyebrow, Glow, H2, SECTION, SiteFooter, WRAP } from "./ui";
@@ -46,7 +47,7 @@ export default function NichePage({ c }) {
   const faq = [...c.faq, ...FAQ.items];
   return (
     <MotionRoot>
-      <OrbixNav links={[...NAV.links, { href: "/", label: "Otros negocios" }]} href={href} />
+      <OrbixNav links={[...NAV.links, { href: "/", label: "Otros negocios" }]} />
       <main>
         {/* Hero: la demo en vivo del nicho es la imagen */}
         <section id="inicio" className="relative overflow-hidden bg-bg px-5 md:px-8 pt-36 md:pt-48 pb-20 md:pb-32">
@@ -57,7 +58,7 @@ export default function NichePage({ c }) {
               <h1 className="text-[clamp(38px,6.4vw,78px)] font-semibold leading-[1.03] tracking-[-0.035em] text-balance">{c.hero.title}</h1>
               <p className={`${BODY} mx-auto mt-6 max-w-[660px] text-muted`}>{c.hero.subtitle}</p>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <DemoButton href={href} className="w-full sm:w-auto">{NAV.cta}</DemoButton>
+                <DemoButton className="w-full sm:w-auto">{NAV.cta}</DemoButton>
                 <a
                   href={VIDEO_URL ? "#video" : "#funciones"}
                   className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-full border border-fg/15 px-7 text-[16px] font-medium text-fg transition-colors hover:bg-fg/[0.05]"
@@ -227,7 +228,7 @@ export default function NichePage({ c }) {
               })}
             </ul>
             <div className="mt-12 text-center">
-              <DemoButton href={href}>{OFFER.cta}</DemoButton>
+              <DemoButton>{OFFER.cta}</DemoButton>
             </div>
           </div>
         </section>
@@ -259,12 +260,13 @@ export default function NichePage({ c }) {
           <Reveal className={`${WRAP} relative max-w-[820px] text-center`}>
             <h2 className="text-[clamp(36px,6vw,72px)] font-semibold leading-[1.03] tracking-[-0.035em] text-balance">{c.final.title}</h2>
             <p className={`${BODY} mx-auto mt-6 max-w-[520px] text-muted`}>{c.final.body}</p>
-            <DemoButton href={href} className="mt-10">{NAV.cta}</DemoButton>
+            <DemoButton className="mt-10">{NAV.cta}</DemoButton>
           </Reveal>
         </section>
       </main>
       <SiteFooter href={href} />
       <WhatsAppFab href={href} />
+      <DemoModal niche={c.demo} />
     </MotionRoot>
   );
 }

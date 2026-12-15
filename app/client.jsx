@@ -102,7 +102,7 @@ function ThemeToggle() {
   );
 }
 
-export function OrbixNav({ links = NAV.links, href = DEMO_URL }) {
+export function OrbixNav({ links = NAV.links, href = "#agendar" }) {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-[var(--nav)] backdrop-blur-xl">
@@ -123,8 +123,7 @@ export function OrbixNav({ links = NAV.links, href = DEMO_URL }) {
           <ThemeToggle />
           <a
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
             className="ml-1 hidden sm:inline-flex h-9 items-center rounded-full bg-[#5B52F0] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#4C43E0]"
           >
             {NAV.cta}
@@ -154,8 +153,8 @@ export function OrbixNav({ links = NAV.links, href = DEMO_URL }) {
           </ul>
           <a
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
             className="mt-3 flex h-12 items-center justify-center rounded-full bg-[#5B52F0] text-[16px] font-medium text-white"
           >
             {NAV.cta}
