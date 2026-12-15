@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tema claro por defecto; .dark en <html> lo cambia (toggle del nav). */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --surface: #ffffff;
+  --accent-text: #4f46e5;
+  --nav: rgba(255, 255, 255, 0.72);
+  --frame: #ecebf1;
+  --shadow: 0 30px 80px -30px rgba(29, 29, 31, 0.28);
+  --glow: rgba(108, 99, 255, 0.14);
+  /* UI de la demo (misma base visual del CRM) */
+  --app-bg: #f5f5f7;
+  --app-paper: #ffffff;
+  --app-ink: #18181b;
+  --app-greige: #71717a;
+  --app-gink: #52525b;
+  --app-line: #e4e4e7;
+  --app-soft: rgba(228, 228, 231, 0.6);
+  --app-muted: rgba(0, 0, 0, 0.035);
+  --app-thread: #fafafa;
+  --app-late: #fff7f7;
+  --app-accent: #5b52f0;
+  --app-purple: #7e22ce;
+  --app-ok: #15803d;
+  --app-warn: #b45309;
+  --app-danger: #b91c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #07070c;
+  --bg-alt: #0b0b12;
+  --fg: #f5f5f7;
+  --muted: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.04);
+  --accent-text: #a5a0ff;
+  --nav: rgba(7, 7, 12, 0.7);
+  --frame: #15141c;
+  --shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9);
+  --glow: rgba(108, 99, 255, 0.26);
+  --app-bg: #09090b;
+  --app-paper: #18181b;
+  --app-ink: #f4f4f5;
+  --app-greige: #a1a1aa;
+  --app-gink: #d4d4d8;
+  --app-line: #27272a;
+  --app-soft: rgba(39, 39, 42, 0.6);
+  --app-muted: rgba(255, 255, 255, 0.05);
+  --app-thread: #111114;
+  --app-late: rgba(239, 68, 68, 0.08);
+  --app-accent: #a5a0ff;
+  --app-purple: #c084fc;
+  --app-ok: #4ade80;
+  --app-warn: #fbbf24;
+  --app-danger: #f87171;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent-text: var(--accent-text);
+  --color-frame: var(--frame);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #6c63ff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
