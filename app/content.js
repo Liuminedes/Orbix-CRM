@@ -336,8 +336,9 @@ export const DEMO_FORM = {
   errors: { missing: "Revisa estos campos", server: "No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp." },
   submit: "Enviar solicitud",
   sending: "Enviando",
+  sendingTitle: "Enviando tu solicitud…",
   footnote: "Respondemos en menos de 24 horas",
-  sent: { title: "Listo, {name}.", body: "Recibimos tu solicitud. Te escribimos en menos de 24 horas para agendar la demo.", whatsapp: "¿Prefieres hablar ya? Escríbenos por WhatsApp" },
+  sent: { badge: "Correo enviado", title: "¡Listo, {name}!", body: "Recibimos tu solicitud. Te escribimos en menos de 24 horas para agendar la demo.", spam: "Te enviamos una confirmación a tu correo. Si no la ves en unos minutos, revisa Spam o Promociones y márcala como «No es spam» para no perder nuestra respuesta.", whatsapp: "¿Prefieres hablar ya? Escríbenos por WhatsApp" },
 };
 
 export const DEMO = {

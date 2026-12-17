@@ -6,9 +6,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Loader2, Send, X } from "lucide-react";
 import { findProfanity, PROFANITY_MESSAGE } from "@/lib/clean";
 import { DEMO_FORM } from "./content";
+import SendAnimation from "./SendAnimation";
 import { CONTACT_API, demoUrl } from "./orbix.config";
 
 const HASH = "#agendar";
+const MIN_SENDING = 1900; // ms que dura como mínimo la animación de envío
 const isEmail = (s = "") => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 const EMPTY = { firstname: "", lastname: "", business: "", type: "", phone: "", email: "", message: "", website: "" };
 
@@ -75,6 +77,7 @@ export default function DemoModal({ niche = "otro" }) {
     if (findProfanity(form.firstname, form.lastname, form.business, form.message)) return setError(PROFANITY_MESSAGE.es);
 
     setStatus("sending");
+    const t0 = Date.now();
     try {
       const res = await fetch(CONTACT_API, {
         method: "POST",
@@ -91,7 +94,11 @@ export default function DemoModal({ niche = "otro" }) {
         }),
       });
       const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) return setStatus("sent");
+      if (res.ok && json.ok) {
+        // La animación se ve completa aunque el servidor responda al instante.
+        await new Promise((r) => setTimeout(r, Math.max(0, MIN_SENDING - (Date.now() - t0))));
+        return setStatus("sent");
+      }
       setError(json.error || f.errors.server);
     } catch {
       setError(f.errors.server);
@@ -127,10 +134,17 @@ export default function DemoModal({ niche = "otro" }) {
 
             {status === "sent" ? (
               <div className="px-6 py-10 text-center">
-                <span className="mx-auto grid size-12 place-items-center rounded-full border border-[#00ff88]/30 bg-[#00ff88]/10 text-[#7CFFB8]"><Check size={22} /></span>
-                <p className="mt-5 text-[20px] font-semibold text-white">{f.sent.title.replace("{name}", form.firstname.trim())}</p>
+                <SendAnimation phase="sent" />
+                <span className="mt-1 inline-flex items-center gap-2 rounded-full border border-[#7CFFB8]/30 bg-[#7CFFB8]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7CFFB8]" role="status">{f.sent.badge}</span>
+                <p className="mt-4 text-[24px] font-semibold text-white">{f.sent.title.replace("{name}", form.firstname.trim())}</p>
                 <p className="mx-auto mt-2 max-w-[360px] text-[15px] leading-[1.6] text-white/60">{f.sent.body}</p>
-                <a href={demoUrl()} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex font-mono text-[12px] tracking-[0.08em] text-[#C4B5FD] hover:text-white">{f.sent.whatsapp} →</a>
+                <p className="mx-auto mt-5 max-w-[380px] rounded-xl border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-3 text-[13px] leading-[1.55] text-[#E4DDFF]">{f.sent.spam}</p>
+                <a href={demoUrl()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex font-mono text-[12px] tracking-[0.08em] text-[#C4B5FD] hover:text-white">{f.sent.whatsapp} →</a>
+              </div>
+            ) : status === "sending" ? (
+              <div className="px-6 py-12 text-center" role="status" aria-live="polite">
+                <SendAnimation phase="sending" />
+                <p className="mt-4 text-[18px] font-semibold text-white">{f.sendingTitle}</p>
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 px-6 py-6">
