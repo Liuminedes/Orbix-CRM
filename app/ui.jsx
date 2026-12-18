@@ -1,5 +1,5 @@
 // Piezas compartidas por la portada y las páginas de nicho.
-import { OrbixMark } from "./client";
+import { OrbixMark, OrbixWordmark } from "./client";
 import { FOOTER } from "./content";
 import { CONTACT, DEMO_URL } from "./orbix.config";
 
@@ -42,7 +42,7 @@ export function SiteFooter({ href = DEMO_URL }) {
         <div>
           <p className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.03em]">
             <OrbixMark size={24} />
-            {FOOTER.brand} <span className="text-[14px] font-normal text-muted">{FOOTER.by}</span>
+            <OrbixWordmark height={20} /> <span className="text-[14px] font-normal text-muted">{FOOTER.by}</span>
           </p>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-muted">
             <a href="/clinicas" className="hover:text-fg">Clínicas</a>

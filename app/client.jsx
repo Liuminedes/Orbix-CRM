@@ -24,6 +24,30 @@ export function OrbixMark({ size = 26 }) {
   );
 }
 
+/* Logotipo de Orbix: la "o" es la órbita con su satélite; las letras toman el color del texto. */
+export function OrbixWordmark({ height = 22 }) {
+  return (
+    <svg viewBox="0 30 520 180" height={height} width={(height * 520) / 180} role="img" aria-label="Orbix">
+      <defs>
+        <linearGradient id="orbix-og" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#a78bfa" />
+          <stop offset="1" stopColor="#22d3ee" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="currentColor" strokeWidth="22" strokeLinecap="round">
+        <circle cx="52" cy="152" r="41" stroke="url(#orbix-og)" />
+        <path d="M136 110V196M136 150C136 124 154 110 182 110" />
+        <path d="M226 46V196" />
+        <circle cx="268" cy="153" r="42" />
+        <path d="M360 110V196" />
+        <path d="M412 110L494 196M494 110L412 196" />
+      </g>
+      <circle cx="81" cy="123" r="11.5" fill="#22d3ee" stroke="var(--bg)" strokeWidth="9" />
+      <circle cx="360" cy="62" r="15" fill="#22d3ee" />
+    </svg>
+  );
+}
+
 const IMG_W = 2880;
 const IMG_H = 1800;
 
@@ -109,7 +133,7 @@ export function OrbixNav({ links = NAV.links, href = "#agendar" }) {
       <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8" aria-label="Principal">
         <Link href="/" className="flex items-center gap-2.5 text-fg">
           <OrbixMark />
-          <span className="text-[19px] font-semibold tracking-[-0.03em]">{FOOTER.brand}</span>
+          <OrbixWordmark height={21} />
           <span className="hidden min-[400px]:inline text-[12px] text-muted">{FOOTER.by}</span>
         </Link>
         <ul className="hidden md:flex items-center gap-8 text-[14px] text-muted">
